@@ -3,26 +3,390 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nombre del Proyecto</title>
+  <title>Nombre del Proyecto — Plataforma Inteligente</title>
+  <style>
+    :root {
+      --bg: #eef2f7;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --accent: #06b6d4;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --shadow: 0 12px 30px -10px rgba(15, 23, 42, 0.12);
+      --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top right, #dbeafe 0%, var(--bg) 45%);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    /* Barra superior */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--text);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.25rem;
+      list-style: none;
+      font-size: 0.92rem;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 3rem;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #0284c7 100%);
+      color: #ffffff;
+      padding: 3.5rem 2rem;
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 2rem;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #e0f2fe;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.8rem, 3.6vw, 2.75rem);
+      line-height: 1.2;
+      font-weight: 800;
+      max-width: 780px;
+      margin: 0 auto 1rem;
+    }
+
+    .hero p {
+      max-width: 680px;
+      margin: 0 auto 1.75rem;
+      color: #e2e8f0;
+      font-size: 1.03rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: #ffffff;
+      color: #0f172a;
+      font-weight: 700;
+      padding: 0.85rem 1.6rem;
+      border-radius: 10px;
+      text-decoration: none;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      background: #f1f5f9;
+    }
+
+    .btn-secondary {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      font-weight: 600;
+      padding: 0.85rem 1.4rem;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: background 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Secciones / Tarjetas */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 2rem;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 1.75rem;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+      background: #eff6ff;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      margin-bottom: 0.6rem;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 0.65rem;
+    }
+
+    .lead {
+      color: var(--muted);
+      max-width: 720px;
+    }
+
+    .banner-box {
+      margin-top: 1.5rem;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+    }
+
+    .banner-box img {
+      display: block;
+      width: 100%;
+      max-height: 250px;
+      object-fit: cover;
+    }
+
+    /* Beneficios */
+    .benefits {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.15rem;
+      margin-top: 1.5rem;
+    }
+
+    .benefit-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 14px;
+      padding: 1.25rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .benefit-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .benefit-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: #dbeafe;
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 0.85rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .benefit-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .benefit-card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    /* Flujo en 3 pasos */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+
+    .step {
+      padding: 1.1rem 1.25rem;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+    }
+
+    .step span {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .step strong {
+      display: block;
+      margin: 0.2rem 0 0.3rem;
+      font-size: 1rem;
+    }
+
+    .step p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Contacto */
+    .contact-card {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #f8fafc;
+      border-radius: 18px;
+      padding: 2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .contact-card h2 {
+      color: #ffffff;
+    }
+
+    .contact-card p {
+      color: #cbd5e1;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+
+    .contact-item {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 1rem;
+    }
+
+    .contact-item small {
+      display: block;
+      color: #94a3b8;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.25rem;
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none;
+      }
+      .hero {
+        padding: 2.5rem 1.25rem;
+      }
+      .card, .contact-card {
+        padding: 1.4rem;
+      }
+    }
+  </style>
 </head>
 <body>
-  <header>
-    <h1>Nombre del Proyecto — Solución práctica para tu operación diaria</h1>
-    <p>Este sistema centraliza información, ordena procesos y facilita el seguimiento de actividades en un solo lugar.</p>
-    <p>Te invitamos a conocer cómo funciona nuestra plataforma y descubrir qué puede aportar a tu proyecto o equipo.</p>
-    <img src="https://placehold.co/900x220/1d4ed8/ffffff?text=Banner+del+Proyecto" alt="Banner promocional del sistema" />
-  </header>
-
-  <main>
-    <section>
-      <h2>¿Por qué utilizar nuestro sistema?</h2>
-      <p>Resuelve la dispersión de datos y reduce los tiempos invertidos en tareas manuales o repetitivas, dando mayor claridad en cada etapa.</p>
-      <ul>
-        <li><strong>Ahorro de tiempo:</strong> Agiliza el registro y consulta de información cotidiana.</li>
-        <li><strong>Información centralizada:</strong> Mantiene los datos clave accesibles y ordenados en un solo punto.</li>
-        <li><strong>Menos errores operativos:</strong> Estandariza los flujos de trabajo y mejora el control general.</li>
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-dot"></span>
+        <span>Nombre del Proyecto</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#beneficios">Beneficios</a></li>
+        <li><a href="#como-funciona">Cómo funciona</a></li>
+        <li><a href="#contacto">Contacto</a></li>
       </ul>
-    </section>
-  </main>
-</body>
-</html>
+    </div>
+  </nav>
+
+  <div class="container">
+    <header class="hero">
+      <span class="badge">Solución Digital · Versión Promocional</span>
+      <h1>Transforma y organiza tu operación diaria en un solo lugar</h1>
+      <p>
+        Este sistema centraliza información, ordena procesos y facilita el seguimiento de actividades de forma clara y rápida.
+        Te invitamos a conocer cómo funciona nuestra plataforma y descubrir qué puede aportar a tu proyecto.
+      </p>
+      <div class="hero-actions">
+        <a href="#contacto" class="btn-primary">Comienza ahora</a>
+        <a href="#beneficios" class="btn-secondary">Conoce más</a>
+      </div>
+    </header>
+
+    <section id="beneficios" class
